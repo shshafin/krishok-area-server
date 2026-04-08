@@ -14,6 +14,7 @@ export type TUser = {
   coverImage?: string;
   photos: string[];
   role: 'user' | 'admin';
+  isProtected: boolean;
   following: Types.ObjectId[];
   followers: Types.ObjectId[];
   isOnline: boolean;

@@ -26,6 +26,7 @@ const userSchema = new Schema<TUser>(
     following: [{ type: Schema.Types.ObjectId, ref: 'User' }],
     followers: [{ type: Schema.Types.ObjectId, ref: 'User' }],
     isOnline: { type: Boolean, default: false },
+    isProtected: { type: Boolean, default: false },
   },
   { timestamps: true },
 );

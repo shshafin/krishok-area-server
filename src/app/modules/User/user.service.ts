@@ -110,6 +110,18 @@ export const updateUserProfile = async (
 
 // delete user
 export const deleteUser = async (userId: string) => {
+  // ✅ Check if user is protected (default admin)
+  const existingUser = await User.findById(userId);
+  if (!existingUser) return null;
+
+  if (existingUser.isProtected) {
+    throw new AppError(
+      httpStatus.FORBIDDEN,
+      'Default admin cannot be deleted',
+      'This user is protected and cannot be removed',
+    );
+  }
+
   // 1️⃣ Delete the user
   const user = await User.findByIdAndDelete(userId);
   if (!user) return null;
