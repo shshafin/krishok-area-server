@@ -1,74 +1,64 @@
-# authentication-authorization
+# Krishok Area — API Server
 
-## livelink:()
+TypeScript Express backend for Krishok Area: auth, community posts, crops and market data, products, gallery/video, notifications, and real-time helpers via Socket.IO — persisted with MongoDB.
 
-# authentication-authorization - Project Initialization and Setup
+| | |
+| --- | --- |
+| **Client repo** | [krishok-area-client](https://github.com/shshafin/krishok-area-client) |
+| **Portfolio** | [shafinsadnan.com](https://shafinsadnan.com) |
 
-## Description
+---
 
-This project is a TypeScript-based backend application using Express, MongoDB with Mongoose, and other essential libraries for authentication and security.
+## What this repo is
 
-## Prerequisites
+The API layer for a farmer community / agri-market product. Domain modules live under `src/app/modules`, with shared middleware, cron helpers, and socket support under `src/app`.
 
-Make sure you have the following installed on your machine:
+## Core modules
 
-- [Node.js](https://nodejs.org/) (v14 or higher)
-- [npm](https://www.npmjs.com/) (v6 or higher)
-- [MongoDB](https://www.mongodb.com/) (Make sure it's running)
+- Auth and users
+- Posts and notifications
+- Crops, crop details, and market-oriented modules (e.g. BazarDor / BizBazar)
+- Products
+- Gallery and video
+- Company-related routes
+- Upload helpers (multer / Cloudinary integration present in dependencies)
 
-## Installation
+## Tech stack
 
-1. **Clone the repository:**
-   ```bash
-   git clone <repository-url>
-   ```
-2. **Change into the project directory:**
-   ```bash
-   cd authentication-authorization
-   ```
-3. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+- **Node.js** + **TypeScript**
+- **Express**
+- **MongoDB** / Mongoose
+- **Socket.IO**
+- JWT + bcrypt auth patterns
+- Zod validation helpers
+- Dotenv-based configuration
 
-## Configuration
+## Run locally
 
-1. Create a `.env` file in the project root and set the following environment variables:
-   ```env
-   PORT=5000
-   MONGODB_URI=<your-mongodb-uri>
-   JWT_SECRET=<your-secret-key>
-   ```
-   Replace `<your-mongodb-uri>` with your actual MongoDB connection URI and `<your-secret-key>` with a secure secret key for JWT.
+Prerequisites: Node.js and a MongoDB instance.
 
-## Scripts
+```bash
+git clone https://github.com/shshafin/krishok-area-server.git
+cd krishok-area-server
+npm install
+```
 
-- `npm run build`: Build the TypeScript code.
-- `npm start`: Start the server (after building).
-- `npm run start:dev`: Start the server in development mode with automatic restarts on code changes.
-- `npm run lint`: Run ESLint to lint TypeScript files.
-- `npm run lint:fix`: Run ESLint and automatically fix fixable issues.
-- `npm run prettier`: Run Prettier to format code.
-- `npm run prettier:fix`: Run Prettier and automatically fix formatting issues.
-- `npm test`: Run tests (not implemented in this template).
-
-## Usage
-
-1. **Build the project:**
-   ```bash
-   npm run build
-   ```
-2. **Start the server:**
-   ```bash
-   npm start
-   ```
-3. **Access the API at** `http://localhost:5000` (or the port you specified in the `.env` file).
-
-## Development
-
-For development with automatic restarts on code changes, use:
+Create a `.env` with placeholders only in docs — typical keys include port, MongoDB URI, JWT secret, and any cloud upload credentials your local setup needs. **Do not commit secrets.**
 
 ```bash
 npm run start:dev
-
 ```
+
+Production-style run:
+
+```bash
+npm run build
+npm start
+```
+
+Default local URL is usually `http://localhost:5000` (or the `PORT` you set).
+
+## Related
+
+- Frontend: https://github.com/shshafin/krishok-area-client
+- Portfolio: https://shafinsadnan.com
