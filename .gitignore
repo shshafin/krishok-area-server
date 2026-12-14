@@ -2,3 +2,11 @@ node_modules
 dist
 .vercel
 uploads
+
+# Local credentials and editor backups
+.history/
+.env
+.env.*
+!.env.example
+!.env.sample
+.example.env
